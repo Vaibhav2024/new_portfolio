@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
     SiReact, SiRedux, SiHtml5, SiCss3, SiTailwindcss, SiNodedotjs,
     SiMongodb, SiMysql, SiTypescript, SiJavascript,
@@ -10,85 +10,115 @@ import {
 
 const skills = [
     {
-        category: "Languages",
-        items: [
-            { name: "JavaScript (ES6+)", icon: SiJavascript, color: "text-yellow-400" },
-            { name: "TypeScript", icon: SiTypescript, color: "text-blue-600" },
-            { name: "Python", icon: SiPython, color: "text-yellow-500" },
-        ]
-    },
-    {
         category: "Frontend",
         items: [
-            { name: "React.js", icon: SiReact, color: "text-blue-400" },
-            { name: "Redux", icon: SiRedux, color: "text-purple-500" },
-            { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-cyan-400" },
-            { name: "HTML5", icon: SiHtml5, color: "text-orange-500" },
-            { name: "CSS3", icon: SiCss3, color: "text-blue-500" },
+            { name: "React.js", icon: SiReact },
+            { name: "Redux", icon: SiRedux },
+            { name: "HTML5", icon: SiHtml5 },
+            { name: "CSS3", icon: SiCss3 },
+            { name: "Tailwind CSS", icon: SiTailwindcss },
+            { name: "GSAP", icon: SiJavascript },
+            { name: "Responsive Design", icon: SiCss3 },
         ]
     },
     {
-        category: "Backend & Databases",
+        category: "Backend",
         items: [
-            { name: "Node.js", icon: SiNodedotjs, color: "text-green-500" },
-            { name: "Express.js", icon: SiNodedotjs, color: "text-gray-400" },
-            { name: "Appwrite", icon: SiAppwrite, color: "text-pink-500" },
-            { name: "MongoDB", icon: SiMongodb, color: "text-green-600" },
-            { name: "MySQL", icon: SiMysql, color: "text-blue-500" },
+            { name: "Node.js", icon: SiNodedotjs },
+            { name: "Express.js", icon: SiNodedotjs },
+            { name: "Appwrite", icon: SiAppwrite },
+            { name: "REST APIs", icon: SiJavascript },
+            { name: "MVC Arch", icon: SiNodedotjs },
         ]
     },
     {
-        category: "Tools & Concepts",
+        category: "Languages",
         items: [
-            { name: "Git & GitHub", icon: SiGit, color: "text-orange-600" },
-            { name: "Postman", icon: SiPostman, color: "text-orange-500" },
-            { name: "VS Code", icon: SiEclipseide, color: "text-blue-500" }, // Using general IDE icon or VS code specific if avail
-            { name: "REST APIs", icon: SiJavascript, color: "text-green-400" },
-            { name: "MVC Arch", icon: SiJavascript, color: "text-gray-500" },
+            { name: "JavaScript (ES6+)", icon: SiJavascript },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "Python", icon: SiPython },
+        ]
+    },
+    {
+        category: "Databases",
+        items: [
+            { name: "MongoDB", icon: SiMongodb },
+            { name: "MySQL", icon: SiMysql },
+            { name: "Mongoose", icon: SiMongodb },
+        ]
+    },
+    {
+        category: "Tools",
+        items: [
+            { name: "Git", icon: SiGit },
+            { name: "GitHub", icon: SiGit },
+            { name: "VS Code", icon: SiEclipseide },
+            { name: "Postman", icon: SiPostman },
+            { name: "Eclipse", icon: SiEclipseide },
         ]
     }
 ];
 
 export const Skills = () => {
-    return (
-        <section id="skills" className="py-20 bg-background">
-            <div className="container px-4 md:px-6">
-                <motion.div
-                    className="text-center mb-12"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                >
-                    <h2 className="text-3xl md:text-4xl font-bold">Technical Skills</h2>
-                    <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mt-2" />
-                </motion.div>
+    const [activeTab, setActiveTab] = useState("Frontend");
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {skills.map((category, catIndex) => (
-                        <motion.div
+    return (
+        <section id="skills" className="py-32 bg-[#030712] relative overflow-hidden">
+            {/* Background decoration */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
+
+            <div className="container px-4 md:px-6 relative z-10">
+                <div className="mb-16 text-center max-w-2xl mx-auto">
+                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">Technical Arsenal</h2>
+                    <p className="text-muted-foreground text-lg">
+                        I specialize in a comprehensive stack of modern technologies.
+                    </p>
+                </div>
+
+                {/* Tabs */}
+                <div className="flex flex-wrap justify-center gap-2 mb-12">
+                    {skills.map((category) => (
+                        <button
                             key={category.category}
-                            className="bg-card border border-border/50 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow"
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: catIndex * 0.1 }}
+                            onClick={() => setActiveTab(category.category)}
+                            className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${activeTab === category.category
+                                    ? "bg-white text-black shadow-lg shadow-white/20 scale-105"
+                                    : "bg-white/5 text-slate-400 hover:text-white hover:bg-white/10"
+                                }`}
                         >
-                            <h3 className="text-xl font-semibold mb-6 flex items-center gap-2 border-b border-border/40 pb-2">
-                                {category.category}
-                            </h3>
-                            <div className="flex flex-wrap gap-3">
-                                {category.items.map((skill, index) => (
-                                    <div
-                                        key={skill.name}
-                                        className="flex items-center gap-2 bg-secondary/50 px-3 py-2 rounded-lg text-sm font-medium hover:bg-secondary transition-colors w-full"
-                                    >
-                                        <skill.icon className={`w-5 h-5 ${skill.color}`} />
-                                        {skill.name}
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
+                            {category.category}
+                        </button>
                     ))}
+                </div>
+
+                {/* Content */}
+                <div className="min-h-[300px]">
+                    <AnimatePresence mode="wait">
+                        {skills.map((category) => (
+                            activeTab === category.category && (
+                                <motion.div
+                                    key={category.category}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -20 }}
+                                    transition={{ duration: 0.3 }}
+                                    className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-5xl mx-auto"
+                                >
+                                    {category.items.map((skill) => (
+                                        <div
+                                            key={skill.name}
+                                            className="group flex flex-col items-center justify-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/10 transition-all duration-300 backdrop-blur-sm"
+                                        >
+                                            <div className="p-4 rounded-full bg-black/40 mb-4 group-hover:scale-110 transition-transform duration-300 ring-1 ring-white/10 group-hover:ring-white/30">
+                                                <skill.icon className="w-8 h-8 text-slate-300 group-hover:text-white transition-colors" />
+                                            </div>
+                                            <span className="text-base font-semibold text-slate-200 group-hover:text-white">{skill.name}</span>
+                                        </div>
+                                    ))}
+                                </motion.div>
+                            )
+                        ))}
+                    </AnimatePresence>
                 </div>
             </div>
         </section>
