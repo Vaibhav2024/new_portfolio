@@ -18,10 +18,7 @@ export const Footer = () => {
                         <Linkedin className="w-5 h-5" />
                         <span className="sr-only">LinkedIn</span>
                     </Link>
-                    <Link href="mailto:vaibhavpatil090604@gmail.com" className="text-muted-foreground hover:text-foreground transition-colors">
-                        <Mail className="w-5 h-5" />
-                        <span className="sr-only">Email</span>
-                    </Link>
+
                 </div>
             </div>
         </footer>

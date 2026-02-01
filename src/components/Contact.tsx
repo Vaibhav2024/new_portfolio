@@ -114,7 +114,7 @@ export const Contact = () => {
                 <div className="mt-16 border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
                     <p>© 2026 Vaibhav Patil. All rights reserved.</p>
                     <div className="flex gap-6 mt-4 md:mt-0">
-                        <a href="#" className="hover:text-white transition-colors">Twitter</a>
+
                         <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
                         <a href="#" className="hover:text-white transition-colors">GitHub</a>
                     </div>
